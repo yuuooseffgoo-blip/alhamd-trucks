@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الحمد | لاستيراد سيارات النقل الثقيل من ألمانيا</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root { --primary: #1a252f; --accent: #e67e22; --german-gold: #ffce00; --light: #f4f6f9; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--light); color: #333; line-height: 1.6; }
+        header {
+            background: var(--primary); color: #fff; padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000; border-bottom: 4px solid var(--german-gold);
+        }
+        .logo { font-size: 1.3rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+        .german-flag {
+            display: inline-block; width: 24px; height: 14px;
+            background: linear-gradient(to bottom, #000 33%, #dd0000 33% 66%, #ffce00 66%); border-radius: 2px;
+        }
+        nav a { color: #fff; text-decoration: none; margin-right: 15px; font-weight: 600; font-size: 0.95rem; }
+        .hero {
+            background: linear-gradient(rgba(17, 24, 39, 0.78), rgba(17, 24, 39, 0.88)),
+                        url('https://unsplash.com') center/cover;
+            min-height: 70vh; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; color: #fff; padding: 40px 20px;
+        }
+        .hero h1 { font-size: 2.2rem; font-weight: 900; margin-bottom: 15px; }
+        .hero p { font-size: 1.05rem; max-width: 650px; margin-bottom: 25px; color: #ddd; }
+        .btn {
+            background: var(--accent); color: #fff; padding: 12px 25px; border: none;
+            border-radius: 6px; font-size: 1rem; font-weight: 700; cursor: pointer; text-decoration: none;
+        }
+        section { padding: 45px 5%; }
+        .section-title { text-align: center; font-size: 1.8rem; font-weight: 800; margin-bottom: 30px; color: var(--primary); }
+        .section-title span { color: var(--accent); }
+        .filters { display: flex; justify-content: center; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 6px 16px; border: 2px solid var(--primary); background: transparent;
+            color: var(--primary); font-weight: 700; border-radius: 20px; cursor: pointer;
+        }
+        .filter-btn.active { background: var(--primary); color: #fff; }
+        .trucks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .truck-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .truck-card img { width: 100%; height: 200px; object-fit: cover; }
+        .truck-info { padding: 18px; }
+        .truck-badge { background: var(--primary); color: var(--german-gold); padding: 3px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; }
+        .truck-specs { display: flex; justify-content: space-between; color: #666; font-size: 0.9rem; margin: 10px 0; border-top: 1px solid #eee; padding-top: 8px; }
+        .truck-price { font-size: 1.15rem; font-weight: 800; color: var(--accent); margin-bottom: 12px; }
+        .box { background: #fff; max-width: 750px; margin: 0 auto; padding: 25px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; }
+        label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.95rem; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+        .calc-result { background: var(--primary); color: #fff; padding: 18px; border-radius: 8px; margin-top: 18px; display: none; }
+        .booking-section { background: var(--primary); color: #fff; }
+        .booking-section .section-title { color: #fff; }
+        .booking-form { background: rgba(255,255,255,0.08); padding: 25px; border-radius: 10px; max-width: 700px; margin: 0 auto; }
+        footer { background: #0d1318; color: #aaa; text-align: center; padding: 25px 5%; }
+        #adminPanel { display: none; background: #fff; color: #333; padding: 15px; margin-top: 15px; border-radius: 8px; overflow-x: auto; text-align: right; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background: var(--primary); color: #fff; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><span class="german-flag"></span> شركة الحمد</div>
+        <nav>
+            <a href="#fleet">الشاحنات</a>
+            <a href="#calculator">الحاسبة</a>
+            <a href="#booking">احجز موعد</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>استيراد سيارات النقل الثقيل من ألمانيا 🇩🇪</h1>
+        <p>شركة الحمد توفر لك أحدث شاحنات مرسيدس، مان، سكانيا، وفولفو مفحوصة بالكامل في ألمانيا حتى ميناء الوصول في مصر.</p>
+        <a href="#fleet" class="btn">تصفح الأسطول المتاح</a>
+    </div>
+
+    <section id="fleet">
+        <h2 class="section-title">أسطول <span>الشاحنات</span></h2>
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterTrucks('all', this)">الكل</button>
+            <button class="filter-btn" onclick="filterTrucks('Mercedes', this)">مرسيدس</button>
+            <button class="filter-btn" onclick="filterTrucks('MAN', this)">مان</button>
+            <button class="filter-btn" onclick="filterTrucks('Scania', this)">سكانيا</button>
+            <button class="filter-btn" onclick="filterTrucks('Volvo', this)">فولفو</button>
+        </div>
+        <div class="trucks-grid" id="trucksContainer"></div>
+    </section>
+
+    <section id="calculator" style="background: #e9ecef;">
+        <h2 class="section-title">حاسبة <span>الاستيراد</span></h2>
+        <div class="box">
+            <div class="form-grid">
+                <div>
+                    <label>سعر الشاحنة بألمانيا (€):</label>
+                    <input type="number" id="truckPrice" value="50000">
+                </div>
+                <div>
+                    <label>النوع:</label>
+                    <select id="truckType">
+                        <option value="tractor">رأس جرار (4x2)</option>
+                        <option value="heavy">رأس جرار ثقيل (6x4)</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn" style="width: 100%;" onclick="calculateImport()">احسب التكلفة الآن</button>
+            <div class="calc-result" id="calcResult">
+                <p id="resDetails"></p>
+                <h3 id="resTotal" style="color: #2ecc71; margin-top: 10px;"></h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <h2 class="section-title">حجز <span>موعد معاينة</span></h2>
+        <form class="booking-form" id="bookingForm">
+            <div class="form-grid">
+                <div><label>الاسم:</label><input type="text" id="clientName" required></div>
+                <div><label>رقم الواتساب:</label><input type="tel" id="clientPhone" required></div>
+            </div>
+            <div class="form-grid">
+                <div>
+                    <label>الشاحنة المطلوبة:</label>
+                    <select id="truckBrand">
+                        <option value="Mercedes Actros">مرسيدس أكتروس</option>
+                        <option value="MAN TGX">مان TGX</option>
+                        <option value="Scania">سكانيا</option>
+                        <option value="Volvo FH">فولفو FH</option>
+                    </select>
+                </div>
+                <div><label>تاريخ الموعد:</label><input type="date" id="appointmentDate" required></div>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>ملاحظات إضافية:</label>
+                <textarea id="clientNotes" rows="2"></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">تأكيد الحجز</button>
+            <p id="bookingStatus" style="margin-top: 12px; text-align: center; font-weight: bold;"></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 شركة الحمد لاستيراد النقل الثقيل من ألمانيا</p>
+        <button onclick="toggleAdmin()" style="margin-top:10px; padding:6px 15px; background:#333; color:#fff; border:none; border-radius:4px;">عرض الحجوزات المسجلة (الإدارة)</button>
+        <div id="adminPanel">
+            <h4>الحجوزات المحفوظة:</h4>
+            <table>
+                <thead><tr><th>الاسم</th><th>الهاتف</th><th>الشاحنة</th><th>التاريخ</th><th>ملاحظات</th></tr></thead>
+                <tbody id="bookingsTableBody"></tbody>
+            </table>
+        </div>
+    </footer>
+
+    <script>
+        const trucksData = [
+            { brand: 'Mercedes', name: 'مرسيدس أكتروس 1848', year: '2023', km: '180,000 كم', price: '68,000 €', img: 'https://unsplash.com' },
+            { brand: 'MAN', name: 'مان TGX 18.510', year: '2022', km: '210,000 كم', price: '59,500 €', img: 'https://unsplash.com' },
+            { brand: 'Scania', name: 'سكانيا R500', year: '2023', km: '150,000 كم', price: '72,000 €', img: 'https://unsplash.com' },
